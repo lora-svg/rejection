@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visa Refusal Rates 2024</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f4f0;color:#1a1a18;font-size:14px;line-height:1.5}
+  .wrap{max-width:900px;margin:0 auto;padding:24px 16px}
+  h1{font-size:20px;font-weight:500;margin-bottom:4px}
+  .sub{font-size:12px;color:#888780;margin-bottom:20px}
+
+  /* Country tabs */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .tab{padding:8px 14px;border:0.5px solid #d3d1c7;border-radius:8px;cursor:pointer;background:#fff;font-size:13px;color:#5f5e5a;transition:all .15s;user-select:none}
+  .tab:hover{background:#f1efe8}
+  .tab.active{background:#f1efe8;border-color:#888780;color:#1a1a18;font-weight:500}
+
+  /* Summary cards */
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+  .metric{background:#f1efe8;border-radius:8px;padding:10px 14px}
+  .metric-label{font-size:11px;color:#888780;margin-bottom:3px}
+  .metric-value{font-size:20px;font-weight:500}
+
+  /* Card */
+  .card{background:#fff;border:0.5px solid #d3d1c7;border-radius:12px;padding:18px 20px;margin-bottom:16px}
+  .section-title{font-size:12px;font-weight:500;color:#888780;text-transform:uppercase;letter-spacing:.04em;margin-bottom:12px}
+
+  /* Visa types */
+  .vrow{margin-bottom:12px}
+  .vrow-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:4px}
+  .vrow-name{font-size:13px;flex:1}
+  .vrow-rate{font-size:14px;font-weight:500;white-space:nowrap}
+  .bar-bg{background:#f1efe8;border-radius:4px;height:7px;flex:1}
+  .bar-fill{height:100%;border-radius:4px;transition:width .4s ease}
+  .vrow-note{font-size:11px;color:#888780;margin-top:3px}
+
+  /* Table */
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;padding:4px 8px 10px;color:#888780;font-weight:500;border-bottom:0.5px solid #d3d1c7}
+  th:last-child{text-align:right}
+  td{padding:8px 8px;border-bottom:0.5px solid #f1efe8;vertical-align:middle}
+  td:nth-child(2){color:#888780;text-align:right}
+  td:nth-child(3){color:#888780;font-size:12px}
+  td:last-child{text-align:right}
+  .badge{display:inline-block;padding:2px 9px;border-radius:4px;font-weight:500;font-size:13px}
+  .badge-high{background:#fcebeb;color:#a32d2d}
+  .badge-mid{background:#faeeda;color:#854f0b}
+  .badge-low{background:#eaf3de;color:#3b6d11}
+
+  /* Insight */
+  .insight{background:#f5f4f0;border-left:3px solid #b4b2a9;border-radius:0 8px 8px 0;padding:10px 14px;font-size:13px;color:#5f5e5a;line-height:1.6}
+
+  /* Legend */
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11px;color:#888780;margin-top:12px}
+  .legend-dot{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:4px;vertical-align:middle}
+  .source{margin-left:auto;font-size:11px;color:#b4b2a9}
+
+  @media(max-width:500px){.metrics{grid-template-columns:1fr 1fr}.tab{padding:6px 10px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Процент отказов по визам — 5 стран</h1>
+  <div class="sub">Источник: EC DG HOME Visa Statistics 2024 · Французский Сенат 2024 · SchengenVisaInfo · DAAD</div>
+
+  <div class="tabs" id="tabs"></div>
+  <div id="content"></div>
+
+  <div class="legend">
+    <span><span class="legend-dot" style="background:#3b6d11"></span>Низкий (&lt;15%)</span>
+    <span><span class="legend-dot" style="background:#854f0b"></span>Средний (15–29%)</span>
+    <span><span class="legend-dot" style="background:#a32d2d"></span>Высокий (30%+)</span>
+    <span class="source">EC DG HOME · Visa Statistics 2024</span>
+  </div>
+</div>
+
+<script>
+const C = {
+  Германия:{
+    flag:"🇩🇪", overall:13.7, apps:1512675, refused:207336,
+    types:[
+      {name:"Тип C — краткосрочная (до 90 дней)",rate:13.7,note:"Основной массив — ~1.51M заявлений. Туризм, бизнес, транзит."},
+      {name:"Тип D — студенческая",rate:5,note:"~5–8% отказов. Один из самых низких в Европе. ~92% одобрений. Требуется заблокированный счёт ≥€11,208."},
+      {name:"Тип D — рабочая / Blue Card",rate:8,note:"~8–12%. Приоритет — квалифицированные кадры (IT, инженерия, медицина). Мин. зарплата €43,300."},
+      {name:"Тип D — воссоединение семьи",rate:18,note:"~15–20%. Выше из-за проверки подлинности связей и финансов принимающей стороны."},
+    ],
+    nat:[
+      {c:"Китай 🇨🇳",apps:263088,type:"C — туризм/бизнес",rate:3},
+      {c:"Турция 🇹🇷",apps:215506,type:"C + D — семья/работа",rate:21},
+      {c:"Индия 🇮🇳",apps:142955,type:"C + D — студенты/IT",rate:11},
+      {c:"Египет 🇪🇬",apps:65000,type:"C — туризм",rate:24},
+      {c:"Казахстан 🇰🇿",apps:58000,type:"C — туризм/бизнес",rate:7},
+    ],
+    insight:"Германия — крупнейший хаб для образования и работы в Европе. Студенческая виза одна из самых доступных — отказ ~5%. Китайцы получают ~97% одобрений по туристическим визам, тогда как турки сталкиваются с повышенным контролем по всем категориям (~21% отказов). Три французских консульства в Алжире входят в топ-4 мировых лидеров по числу отказов — но это уже про следующую страну."
+  },
+  Франция:{
+    flag:"🇫🇷", overall:15.8, apps:3072728, refused:481000,
+    types:[
+      {name:"Тип C — краткосрочная (до 90 дней)",rate:15.8,note:"Основной поток — ~2.5M выдано из 3.07M. Включает туризм, бизнес, транзит."},
+      {name:"Тип D — студенческая (VLS-TS étudiant)",rate:5,note:"~95% одобрений для индийцев и американцев. Общий отказ ~5%."},
+      {name:"Тип D — рабочая (salarié / Talent Passport)",rate:10,note:"~90% одобрений. Рост по категориям 'artiste' (+30%), 'self-employed' (+47%) в 2023."},
+      {name:"Тип D — долгосрочная (VLS-TS visiteur)",rate:18,note:"Требуется доход ≥€1,767/мес или накопления ≥€63K. Выше % отказов."},
+    ],
+    nat:[
+      {c:"Алжир 🇩🇿",apps:383680,type:"C + D — все типы",rate:34.8},
+      {c:"Марокко 🇲🇦",apps:606800,type:"C — туризм/визит",rate:20.1},
+      {c:"Тунис 🇹🇳",apps:130000,type:"C + D",rate:22},
+      {c:"Индия 🇮🇳",apps:197959,type:"C + D — студенты",rate:6},
+      {c:"Китай 🇨🇳",apps:562505,type:"C — туризм/бизнес",rate:5},
+    ],
+    insight:"Франция — №1 по числу заявок (3.07M) и по числу отказов (~481K). Алжирцы — крупнейший блок с отказами: 34.8% (133K отказов из 383K). Три консульства Франции в Алжире (Алжир, Оран, Аннаба) дают ~7% от ВСЕХ мировых шенгенских отказов. Китай после открытия границ показал рост заявлений +271% при минимальных 5% отказов."
+  },
+  Нидерланды:{
+    flag:"🇳🇱", overall:15.5, apps:728656, refused:112942,
+    types:[
+      {name:"Тип C — краткосрочная (до 90 дней)",rate:15.5,note:"728K заявлений. 6-е место среди Шенгенских стран по объёму."},
+      {name:"Тип D — студенческая",rate:10,note:"Ориентир ~10%. Сильный контроль финансовой состоятельности и цели обучения."},
+      {name:"Тип D — рабочая (Highly Skilled Migrant)",rate:8,note:"Программа HSM — относительно высокий approval rate для квалифицированных специалистов."},
+    ],
+    nat:[
+      {c:"Сенегал 🇸🇳",apps:5525,type:"C — туризм/визит",rate:81},
+      {c:"Алжир 🇩🇿",apps:4388,type:"C + D",rate:63},
+      {c:"Мали 🇲🇱",apps:4275,type:"C",rate:61},
+      {c:"Гана 🇬🇭",apps:14466,type:"C — туризм/бизнес",rate:58},
+      {c:"Индия 🇮🇳",apps:91003,type:"C + D — бизнес/IT",rate:16},
+      {c:"Турция 🇹🇷",apps:102000,type:"C + D",rate:11},
+    ],
+    insight:"Нидерланды — самый жёсткий режим для Западной Африки среди пяти стран: Сенегал 81%, Алжир 63%, Мали 61%. Индийцы — №2 по числу заявок (91K), но лидируют в абсолютных числах отказов (14,569 штук). Марокко — 2-е место по числу отказов (12,398). При этом Турция и Индия получают сравнительно лояльное отношение."
+  },
+  Португалия:{
+    flag:"🇵🇹", overall:11.3, apps:206420, refused:23325,
+    types:[
+      {name:"Тип C — краткосрочная (до 90 дней)",rate:11.3,note:"206K заявлений. Резкое улучшение — в 2023 было ~47%. Снижение на 30% г/г."},
+      {name:"Тип D — студенческая",rate:12,note:"Ориентир ~12%. Популярно для бразильцев и африканцев, говорящих по-португальски."},
+      {name:"Тип D — D7 (пассивный доход)",rate:15,note:"Требуется €760/мес пассивного дохода. Популярна у digital nomads и пенсионеров."},
+      {name:"Тип D — Golden Visa (инвестиционная)",rate:5,note:"~5% отказов. Закрыта для вложений в недвижимость с 2023 г."},
+    ],
+    nat:[
+      {c:"Нигерия 🇳🇬",apps:6000,type:"C — туризм/бизнес",rate:30},
+      {c:"Индия 🇮🇳",apps:22000,type:"C + D — студенты/работа",rate:15},
+      {c:"Кабо-Верде 🇨🇻",apps:8000,type:"C + D",rate:13},
+      {c:"Китай 🇨🇳",apps:18000,type:"C — туризм",rate:4},
+      {c:"Бразилия 🇧🇷",apps:15000,type:"C + D",rate:5},
+    ],
+    insight:"Португалия — рекордное улучшение 2024 года: отказ упал с 47% до 11.3%. Страна активно упростила консульские процедуры и выровняла стандарты со Шенгеном. Бразилия и Кабо-Верде (португалоязычные) имеют льготный режим. Нигерия сохраняет высокий % (~30%). Виза D7 привлекает EU-мигрантов с пассивным доходом, Golden Visa — крупных инвесторов."
+  },
+  Испания:{
+    flag:"🇪🇸", overall:15.7, apps:1634887, refused:256677,
+    types:[
+      {name:"Тип C — краткосрочная (до 90 дней)",rate:15.7,note:"1.63M заявлений. Снижение отказов на 15% г/г. №2 по объёму после Франции."},
+      {name:"Тип D — студенческая",rate:10,note:"Ориентир ~10%. Популярное направление из Латинской Америки и Марокко."},
+      {name:"Тип D — рабочая",rate:12,note:"~12%. Испания активно привлекает рабочую силу из Латинской Америки."},
+      {name:"Тип D — Golden Visa (закрыта с 03.04.2025)",rate:5,note:"Программа прекратила работу 3 апреля 2025 г. До этого — ~5% отказов."},
+    ],
+    nat:[
+      {c:"Пакистан 🇵🇰",apps:25000,type:"C — туризм",rate:40},
+      {c:"Марокко 🇲🇦",apps:189000,type:"C — туризм/визит семьи",rate:27},
+      {c:"Алжир 🇩🇿",apps:35000,type:"C",rate:28},
+      {c:"Индия 🇮🇳",apps:130000,type:"C + D",rate:10},
+      {c:"Китай 🇨🇳",apps:254571,type:"C — туризм",rate:4},
+      {c:"Россия 🇷🇺",apps:100000,type:"C + D",rate:10},
+    ],
+    insight:"Испания — №2 по объёму заявлений (1.63M). Марокканцы — крупнейшая группа (~189K заявлений), 27% получают отказ и составляют 20.3% всех отклонённых виз. Пакистан — один из высших % среди крупных групп (~40%). Китай — №1 по объёму выданных виз (303K, +53% г/г) при минимальных 4% отказов."
+  }
+};
+
+const KEYS = Object.keys(C);
+
+function color(r){return r>=30?"#a32d2d":r>=15?"#854f0b":"#3b6d11"}
+function bgColor(r){return r>=30?"#fcebeb":r>=15?"#faeeda":"#eaf3de"}
+function badgeClass(r){return r>=30?"badge badge-high":r>=15?"badge badge-mid":"badge badge-low"}
+function fmt(n){return n.toLocaleString("ru-RU")}
+
+let active = "Германия";
+
+function render(){
+  // Tabs
+  document.getElementById("tabs").innerHTML = KEYS.map(k=>
+    `<div class="tab${k===active?" active":""}" onclick="setActive('${k}')">${C[k].flag} ${k}</div>`
+  ).join("");
+
+  const d = C[active];
+
+  // Visa types rows
+  const typeRows = d.types.map(v=>`
+    <div class="vrow">
+      <div class="vrow-head">
+        <span class="vrow-name">${v.name}</span>
+        <span class="vrow-rate" style="color:${color(v.rate)}">${v.rate}%</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="bar-bg" style="flex:1">
+          <div class="bar-fill" style="width:${Math.min(v.rate/50*100,100)}%;background:${color(v.rate)}"></div>
+        </div>
+      </div>
+      <div class="vrow-note">${v.note}</div>
+    </div>
+  `).join("");
+
+  // Nationality rows
+  const natRows = d.nat.map(n=>`
+    <tr>
+      <td>${n.c}</td>
+      <td>${fmt(n.apps)}</td>
+      <td>${n.type}</td>
+      <td><span class="${badgeClass(n.rate)}">${n.rate}%</span></td>
+    </tr>
+  `).join("");
+
+  document.getElementById("content").innerHTML = `
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-label">Всего заявлений 2024</div>
+        <div class="metric-value">${fmt(d.apps)}</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Отказов</div>
+        <div class="metric-value" style="color:#a32d2d">${fmt(d.refused)}</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">% отказов (общий)</div>
+        <div class="metric-value" style="color:${color(d.overall)}">${d.overall}%</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">По типам виз</div>
+      ${typeRows}
+    </div>
+
+    <div class="card">
+      <div class="section-title">По странам-заявителям</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Страна</th>
+            <th style="text-align:right">Заявлений</th>
+            <th>Тип / цель</th>
+            <th style="text-align:right">% отказов</th>
+          </tr>
+        </thead>
+        <tbody>${natRows}</tbody>
+      </table>
+    </div>
+
+    <div class="insight">${d.insight}</div>
+  `;
+}
+
+function setActive(k){active=k;render()}
+render();
+</script>
+</body>
+</html>
